@@ -1,18 +1,17 @@
 ## DevBrain — réflexe obligatoire
 
-Avant toute tâche sur **Nighthub**, appeler le MCP `devbrain` :
+**STOP — ne lis aucun fichier avant cet appel.**
+
+Avant toute tâche sur **Nighthub**, appelle l'outil MCP `get_project_context` (nom exact dans Hermes : `mcp__devbrain__get_project_context`) :
 
 1. `get_project_context("Nighthub")` — contexte synthétique (≤ 6 Ko) ;
 2. `get_project_status("Nighthub")` — état git et validation réelle ;
 3. `get_decisions("Nighthub")` si une décision technique est en jeu.
 
+Ne pas démarrer par `vault_projects` ni `vault_fiche` : ces outils sont des compatibilités, pas le point d'entrée.
 Ne pas ouvrir `FICHE.md` en entier : `get_document(project="Nighthub", path="FICHE.md", outline=true)` puis la section utile.
-En fin de tâche : `update_project_memory(project="Nighthub", expected_commit=…, status=…, event=…)` avec les résultats réellement observés, et `propose_document_update(…)` pour toute modification de FICHE ou d'ADR.
+En fin de tâche : `update_project_memory(...)` avec les résultats réellement observés, et `propose_document_update(...)` pour FICHE/ADR.
 Jamais d'écriture directe dans `docs/decisions/`.
-
----
-
-# OpenCode Agent Guidelines
 
 ## 1. Agent Delegation (Task Tool)
 
