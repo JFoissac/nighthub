@@ -1,3 +1,15 @@
+## DevBrain — réflexe obligatoire
+
+Avant toute tâche sur **Nighthub**, appeler le MCP `devbrain` :
+
+1. `get_project_context("Nighthub")` — contexte synthétique (≤ 6 Ko) ;
+2. `get_project_status("Nighthub")` — état git et validation réelle ;
+3. `get_decisions("Nighthub")` si une décision technique est en jeu.
+
+Ne pas ouvrir `FICHE.md` en entier : `get_document(project="Nighthub", path="FICHE.md", outline=true)` puis la section utile.
+En fin de tâche : `update_project_memory(project="Nighthub", expected_commit=…, status=…, event=…)` avec les résultats réellement observés, et `propose_document_update(…)` pour toute modification de FICHE ou d'ADR.
+Jamais d'écriture directe dans `docs/decisions/`.
+
 ---
 
 # OpenCode Agent Guidelines
